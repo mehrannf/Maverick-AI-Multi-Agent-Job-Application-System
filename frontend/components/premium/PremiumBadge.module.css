@@ -1,0 +1,64 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.badge.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+
+.badge.md {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.badge.lg {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.badge.default {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.badge.success {
+  background: var(--color-success);
+  color: var(--text-inverse);
+}
+
+.badge.error {
+  background: var(--color-error);
+  color: var(--text-inverse);
+}
+
+.badge.warning {
+  background: var(--color-warning);
+  color: var(--text-inverse);
+}
+
+.badge.info {
+  background: var(--color-info);
+  color: var(--text-inverse);
+}
+
+.badge.gradient {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-secondary-800) 100%);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-premium);
+}
+
+[data-theme="dark"] .badge.default {
+  background: var(--bg-tertiary);
+  border-color: var(--border-medium);
+}
+

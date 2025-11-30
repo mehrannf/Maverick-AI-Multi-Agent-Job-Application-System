@@ -1,0 +1,64 @@
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  transition: all var(--transition-spring);
+  border: 1px solid var(--border-light);
+  will-change: transform, box-shadow;
+  letter-spacing: -0.01em;
+}
+
+.card.default {
+  box-shadow: var(--shadow-md);
+}
+
+.card.glass {
+  background: var(--glass-apple);
+  backdrop-filter: var(--backdrop-blur-apple);
+  -webkit-backdrop-filter: var(--backdrop-blur-apple);
+  border: 1px solid var(--glass-apple-border);
+  box-shadow: var(--glass-apple-shadow);
+  transition: all var(--transition-spring);
+}
+
+.card.glass:hover {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 25px 80px rgba(30, 58, 138, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.card.gradient {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-secondary-800) 100%);
+  color: var(--text-inverse);
+  border: none;
+  box-shadow: var(--shadow-premium-lg);
+}
+
+.card.elevated {
+  box-shadow: var(--shadow-premium-lg);
+  border: 1px solid var(--glass-premium-border);
+  background: var(--glass-premium);
+  backdrop-filter: var(--backdrop-blur-premium);
+  -webkit-backdrop-filter: var(--backdrop-blur-premium);
+}
+
+.card.hover {
+  cursor: pointer;
+}
+
+.card.hover:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-premium-lg);
+  border-color: var(--color-primary-300);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="dark"] .card {
+  background: var(--bg-secondary);
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .card.hover:hover {
+  border-color: var(--color-primary-600);
+}
+

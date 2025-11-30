@@ -1,0 +1,785 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  margin-top: 8px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.socialButtons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.socialBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.socialBtn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.socialBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 24px 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.divider span {
+  padding: 0 16px;
+  text-transform: lowercase;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.inputGroup input {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+  color: #0f172a;
+}
+
+.inputGroup input::placeholder {
+  color: #cbd5e1;
+}
+
+.inputGroup input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.inputGroup input:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.inputGroup select {
+  padding: 12px 16px;
+  padding-right: 40px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+  color: #0f172a;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23334155' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.inputGroup select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.fieldError {
+  font-size: 13px;
+  color: #ef4444;
+  font-weight: 400;
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordWrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.eyeBtn:hover:not(:disabled) {
+  color: #64748b;
+}
+
+.eyeBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.passwordValid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #10b981;
+  font-weight: 400;
+}
+
+.passwordValid svg {
+  flex-shrink: 0;
+}
+
+.submitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #475569;
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorMessage {
+  padding: 12px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.footer a {
+  color: #3b82f6;
+  font-weight: 500;
+  margin-left: 4px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .modal {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .header h1 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .header p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .socialBtn {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .socialBtn:hover:not(:disabled) {
+  background: #475569;
+}
+
+[data-theme="dark"] .inputGroup input {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .inputGroup input::placeholder {
+  color: #64748b;
+}
+
+[data-theme="dark"] .inputGroup select {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f1f5f9' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+[data-theme="dark"] .closeButton {
+  background: #334155;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .closeButton:hover {
+  background: #475569;
+  color: #f1f5f9;
+}
+
+/* Clerk Component Styling - Exact Match to Design */
+.clerkRoot {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.clerkCard {
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.clerkTitle {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-bottom: 6px !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+}
+
+.clerkSubtitle {
+  font-size: 14px !important;
+  color: #64748b !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+  margin-bottom: 20px !important;
+  line-height: 1.4 !important;
+}
+
+/* Social Buttons - Side by Side */
+.clerkSocialButton {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  transition: all 0.2s ease !important;
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+.clerkSocialButton:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.clerkSocialButtonText {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* Divider */
+.clerkDividerLine {
+  border-color: #e2e8f0 !important;
+}
+
+.clerkDividerText {
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+  text-transform: lowercase !important;
+  padding: 0 12px !important;
+}
+
+/* Form Fields */
+.clerkInput {
+  padding: 10px 14px !important;
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  transition: all 0.2s ease !important;
+  color: #0f172a !important;
+}
+
+.clerkInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  outline: none !important;
+}
+
+.clerkInput::placeholder {
+  color: #cbd5e1 !important;
+}
+
+.clerkLabel {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  margin-bottom: 6px !important;
+}
+
+.clerkLabelRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.clerkOptional {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #94a3b8 !important;
+}
+
+/* Password Eye Button */
+.clerkEyeButton {
+  color: #94a3b8 !important;
+  padding: 4px !important;
+}
+
+.clerkEyeButton:hover {
+  color: #64748b !important;
+}
+
+/* Submit Button - Dark Grey with Arrow */
+.clerkSubmitButton {
+  background: #64748b !important;
+  color: white !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin-top: 6px !important;
+}
+
+.clerkSubmitButton:hover {
+  background: #475569 !important;
+}
+
+.clerkButtonText {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.clerkButtonArrow {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Links */
+.clerkLink {
+  color: #3b82f6 !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+}
+
+.clerkLink:hover {
+  color: #2563eb !important;
+  text-decoration: underline !important;
+}
+
+/* Footer */
+.clerkFooter {
+  margin-top: 16px !important;
+  text-align: center !important;
+}
+
+.clerkFooterPages {
+  font-size: 14px !important;
+  color: #64748b !important;
+}
+
+/* Dark theme for Clerk */
+[data-theme="dark"] .clerkTitle {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .clerkSubtitle {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .clerkSocialButton {
+  background: #334155 !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .clerkSocialButton:hover {
+  background: #475569 !important;
+}
+
+[data-theme="dark"] .clerkInput {
+  background: #334155 !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .clerkLabel {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .clerkOptional {
+  color: #64748b !important;
+}
+
+/* Prevent overflow and ensure fit */
+.clerkRoot > * {
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+.clerkCard > * {
+  max-height: 100% !important;
+}
+
+/* Reduce form field spacing */
+.clerkLabelRow {
+  margin-bottom: 6px !important;
+}
+
+/* Onboarding-specific styles */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  gap: 12px;
+}
+
+.progressStep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+
+.progressStep.active .progressCircle {
+  background: #64748b;
+  border-color: #64748b;
+  color: white;
+}
+
+.progressLine {
+  width: 60px;
+  height: 2px;
+  background: #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.progressLine.active {
+  background: #64748b;
+}
+
+.continueButton {
+  width: 100%;
+  padding: 14px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.continueButton:hover:not(:disabled) {
+  background: #475569;
+}
+
+.continueButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23334155' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.step2Placeholder {
+  text-align: center;
+  color: #64748b;
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* Dark theme for onboarding */
+[data-theme="dark"] .progressCircle {
+  background: #334155;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .progressStep.active .progressCircle {
+  background: #64748b;
+  border-color: #64748b;
+  color: white;
+}
+
+[data-theme="dark"] .progressLine {
+  background: #475569;
+}
+
+[data-theme="dark"] .progressLine.active {
+  background: #64748b;
+}
+
+[data-theme="dark"] .continueButton {
+  background: #64748b;
+}
+
+[data-theme="dark"] .continueButton:hover:not(:disabled) {
+  background: #475569;
+}
+
+[data-theme="dark"] .step2Placeholder {
+  background: #334155;
+  color: #94a3b8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .modal {
+    max-width: calc(100vw - 32px);
+    padding: 24px 20px;
+  }
+}
+

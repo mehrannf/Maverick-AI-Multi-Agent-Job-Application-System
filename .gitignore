@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+**/venv/
+**/.venv/
+*.pyc
+*.pyo
+*.pyd
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env*.local
+.env.development
+.env.production
+.env.test
+# But keep .env.example files for documentation
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Next.js
+.next/
+out/
+build/
+dist/
+.vercel
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+maverick.db
+
+# Generated files
+generated_documents/
+*.pdf
+!public/*.pdf
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*~
+
+# GitHub preparation files (not needed in repository)
+DEPLOYMENT_GUIDE.md
+FILES_TO_UPLOAD.md
+GITHUB_DESCRIPTION.txt
+GITHUB_PREPARATION.md
+GITHUB_UPLOAD_COMMANDS.md
+README_GITHUB.md
+
